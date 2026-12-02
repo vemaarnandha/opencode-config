@@ -1,65 +1,139 @@
 {
   "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
-  "preset": "free-swe",
-  "disabled_agents": [],
-  "image_routing": "auto",
-  "fallback": { "enabled": true, "maxRetries": 3 },
+  "preset": "free-mixed",
   "presets": {
-    "free-swe": {
+    "free-mixed": {
       "orchestrator": {
         "model": [
-          { "id": "opencode/deepseek-v4.1-flash-free", "variant": "high" },
-          { "id": "kilo/reflection/beam-free", "variant": "medium" },
-          { "id": "opencode/beam-free", "variant": "medium" }
-        ],
-        "skills": ["codemap","deepwork","verification-planning","worktrees","clonedeps","step-back","deanchor","ai-estimates","reflect","oh-my-opencode-slim","plan-orchestrate","coding-standards","git-workflow","verification-loop","context-budget","search-first","tdd-workflow"],
-        "skills_include_local": true
+          { "id": "kilo/nvidia/nemotron-3-ultra-550b-a55b:free", "variant": "high" },
+          { "id": "opencode/seaglass-alpha-free", "variant": "max" },
+          { "id": "opencode/deepseek-v4.1-flash-free", "variant": "high" }
+        ]
       },
       "oracle": {
         "model": [
-          { "id": "kilo/reflection/beam-free", "variant": "max" },
-          { "id": "opencode/beam-free", "variant": "max" },
-          { "id": "opencode/deepseek-v4.1-flash-free", "variant": "max" }
-        ],
-        "skills": ["simplify","architecture-decision-records","hexagonal-architecture","api-design","security-review","production-audit","error-handling","database-migrations","change-impact","coding-standards"],
-        "skills_include_local": true
+          { "id": "kilo/nvidia/nemotron-3-ultra-550b-a55b:free", "variant": "high" },
+          { "id": "kilo/baidu/ernie-5.5-flash-preview:free", "variant": "high" },
+          { "id": "opencode/seaglass-alpha-free", "variant": "max" }
+        ]
       },
       "explorer": {
         "model": [
-          { "id": "kilo/recursive/flint-v1.0:free", "variant": "high" },
-          { "id": "opencode/flint-40b-free", "variant": "medium" },
-          { "id": "opencode/nemotron-3.5-lightning-free" }
-        ],
-        "skills": ["codebase-onboarding","code-tour","repo-scan","documentation-lookup","deep-research","search-first","iterative-retrieval","exa-search"],
-        "skills_include_local": true
+          "kilo/nvidia/nemotron-3.5-lightning:free",
+          "opencode/nemotron-3.5-lightning-free",
+          "kilo/recursive/flint-v1.0:free"
+        ]
       },
       "designer": {
         "model": [
-          { "id": "opencode/mimo-v2.6-flash-free" },
-          { "id": "opencode/deepseek-v4.1-flash-free", "variant": "high" },
-          { "id": "kilo/nvidia/nemotron-3.5-super-vl:free" }
-        ],
-        "skills": ["frontend-design-direction","design-system","frontend-patterns","frontend-a11y","accessibility","make-interfaces-feel-better","motion-foundations","motion-patterns","taste","taste-application","liquid-glass-design","ui-canvas","react-patterns","react-performance","typescript-patterns","vite-patterns","nextjs-turbopack"],
-        "skills_include_local": true
+          { "id": "opencode/nemotron-3.5-super-vl-free", "variant": "xhigh" },
+          { "id": "opencode/deepseek-v4.1-flash-free", "variant": "max" },
+          "kilo/nvidia/nemotron-3.5-super-vl:free"
+        ]
       },
       "fixer": {
         "model": [
           { "id": "opencode/deepseek-v4.1-flash-free", "variant": "high" },
-          { "id": "kilo/reflection/beam-free", "variant": "low" },
-          { "id": "opencode/flint-40b-free", "variant": "medium" }
-        ],
-        "skills": ["coding-standards","tdd-workflow","error-handling","verification-loop","typescript-patterns","python-patterns","react-patterns","e2e-testing","git-workflow","conventional-commit-review"],
-        "skills_include_local": true
+          "kilo/recursive/flint-v1.0:free",
+          { "id": "opencode/flint-40b-free", "variant": "high" }
+        ]
+      },
+      "observer": {
+        "model": [
+          "kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          { "id": "opencode/nemotron-3.5-super-vl-free", "variant": "xhigh" },
+          "kilo/nvidia/nemotron-3.5-super-vl:free"
+        ]
+      }
+    },
+    "free-opencode": {
+      "extends": "free-mixed",
+      "orchestrator": {
+        "model": [
+          { "id": "opencode/seaglass-alpha-free", "variant": "max" },
+          { "id": "opencode/deepseek-v4.1-flash-free", "variant": "high" },
+          { "id": "kilo/nvidia/nemotron-3-ultra-550b-a55b:free", "variant": "high" }
+        ]
+      },
+      "oracle": {
+        "model": [
+          { "id": "opencode/seaglass-alpha-free", "variant": "max" },
+          { "id": "kilo/nvidia/nemotron-3-ultra-550b-a55b:free", "variant": "high" },
+          { "id": "opencode/deepseek-v4.1-flash-free", "variant": "max" }
+        ]
+      },
+      "explorer": {
+        "model": [
+          "opencode/nemotron-3.5-lightning-free",
+          { "id": "opencode/flint-40b-free", "variant": "medium" },
+          "kilo/nvidia/nemotron-3.5-lightning:free"
+        ]
+      },
+      "designer": {
+        "model": [
+          { "id": "opencode/nemotron-3.5-super-vl-free", "variant": "xhigh" },
+          { "id": "opencode/hy4-flash-free", "variant": "high" },
+          "kilo/nvidia/nemotron-3.5-super-vl:free"
+        ]
+      },
+      "fixer": {
+        "model": [
+          { "id": "opencode/deepseek-v4.1-flash-free", "variant": "high" },
+          { "id": "opencode/flint-40b-free", "variant": "high" },
+          "kilo/recursive/flint-v1.0:free"
+        ]
       },
       "observer": {
         "model": [
           { "id": "opencode/nemotron-3.5-super-vl-free", "variant": "xhigh" },
-          { "id": "opencode/mimo-v2.6-flash-free" },
-          { "id": "kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free" }
-        ],
-        "skills": ["browser-qa","click-path-audit","accessibility","frontend-a11y"],
-        "skills_include_local": true
+          "opencode/mimo-v2.6-flash-free",
+          "kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+        ]
       }
     }
-  }
+  },
+  "agents": {
+    "orchestrator": {
+      "skills": ["*"],
+      "skills_include_local": true,
+      "mcps": ["*", "!context7", "!playwright", "!chrome-devtools"]
+    },
+    "oracle": {
+      "skills": ["*"],
+      "skills_include_local": true,
+      "skills_remove": ["deepwork", "codemap", "clonedeps", "worktrees", "ai-estimates", "reflect"],
+      "mcps": ["context7", "gh_grep", "sentry"]
+    },
+    "explorer": {
+      "skills": ["*"],
+      "skills_include_local": true,
+      "skills_remove": ["deepwork", "codemap", "clonedeps", "worktrees", "ai-estimates", "reflect"],
+      "mcps": ["context7", "gh_grep", "github"]
+    },
+    "designer": {
+      "skills": ["*"],
+      "skills_include_local": true,
+      "skills_remove": ["deepwork", "codemap", "clonedeps", "worktrees", "ai-estimates", "reflect"],
+      "mcps": ["context7", "chrome-devtools"]
+    },
+    "fixer": {
+      "skills": ["*"],
+      "skills_include_local": true,
+      "skills_remove": ["deepwork", "codemap", "clonedeps", "worktrees", "ai-estimates", "reflect"],
+      "mcps": ["context7", "neon", "playwright"]
+    },
+    "observer": {
+      "skills": [],
+      "mcps": []
+    }
+  },
+  "disabled_agents": [],
+  "image_routing": "auto",
+  "fallback": {
+    "enabled": true,
+    "maxRetries": 1,
+    "retryDelayMs": 500
+  },
+  "backgroundJobs": { "mode": "native" },
+  "sessionPresetRouting": true
 }
