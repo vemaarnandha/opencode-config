@@ -1,0 +1,11 @@
+{
+  "lsp": true,
+  "plugins": [
+    "oh-my-opencode-slim"
+  ],
+  "skills": {
+    "paths": [
+      "./skills"
+    ]
+  }
+}
